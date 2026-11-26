@@ -1,10 +1,10 @@
-// The six reefers on the quay. Fruit/origin pairs come from RKFC's own import records (PRODUCT.md).
+// The six reefers on the quay. Fruit/origin pairs follow the family's own story (frutanza.in/story, 26 Nov 2026).
 export const CONTAINERS = [
   { id: 'mandarins-za', fruit: 'Mandarins', origin: 'South Africa', accent: '#ef7d1a' },
   { id: 'oranges-eg', fruit: 'Oranges', origin: 'Egypt', accent: '#f3a51b' },
-  { id: 'apples-nz', fruit: 'Apples', origin: 'New Zealand', accent: '#c4302b' },
-  { id: 'grapes-cl', fruit: 'Grapes', origin: 'Chile', accent: '#6c3a8c' },
-  { id: 'avocados-tz', fruit: 'Avocados', origin: 'Tanzania', accent: '#4c7a2a' },
+  { id: 'kiwi-nz', fruit: 'Kiwi', origin: 'New Zealand', accent: '#7a9a2b' },
+  { id: 'cherries-cl', fruit: 'Cherries', origin: 'Chile', accent: '#9b1b30' },
+  { id: 'avocados-ke', fruit: 'Avocados', origin: 'Kenya', accent: '#4c7a2a' },
   { id: 'dragon-vn', fruit: 'Dragon fruit', origin: 'Vietnam', accent: '#d2336c' },
 ];
 

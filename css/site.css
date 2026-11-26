@@ -208,6 +208,26 @@ blockquote { margin: 0; font: 700 clamp(1.5rem, 2.6vw, 2.25rem)/1.12 var(--displ
   .cap .proof img { width: 88px; }
 }
 
+/* ---------- since 1975: the family's own story (frutanza.in/story) ---------- */
+.est { margin-top: 10px; font: 600 0.8125rem/1.3 var(--text); letter-spacing: 0.12em; text-transform: uppercase; color: #ffd2a8; }
+.story { background: var(--ink); padding: clamp(72px, 10vw, 140px) var(--gutter); }
+.story h2 { font-size: clamp(2.5rem, 5.4vw, 4.5rem); }
+.story .intro { color: var(--steel-dim); }
+.stats { margin: clamp(28px, 4vw, 44px) 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.stats div { border-top: 2px solid var(--signal); padding-top: 12px; }
+.stats dt { font: 600 0.75rem/1.2 var(--text); letter-spacing: 0.1em; text-transform: uppercase; color: var(--steel-dim); }
+.stats dd { margin: 6px 0 0; font: 900 clamp(2.5rem, 5vw, 4rem)/1 var(--display); font-variant-numeric: tabular-nums; }
+.timeline { list-style: none; margin: clamp(48px, 7vw, 88px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 4vw, 48px) clamp(20px, 3vw, 40px); }
+.timeline li { padding-top: 18px; border-top: 1px solid rgba(241, 243, 243, 0.18); }
+.timeline .yr { display: block; font: 900 clamp(2.25rem, 4vw, 3.25rem)/1 var(--display); color: var(--signal); }
+.timeline .where { display: block; margin-top: 6px; font: 600 0.75rem/1.2 var(--text); letter-spacing: 0.12em; text-transform: uppercase; color: var(--steel-dim); }
+.timeline h3 { margin: 12px 0 8px; font: 800 1.5rem/1.1 var(--display); }
+.timeline p { color: #d5dde3; font-size: 0.9875rem; max-width: 34ch; }
+@media (max-width: 760px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .timeline { grid-template-columns: 1fr; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation: none !important; }
