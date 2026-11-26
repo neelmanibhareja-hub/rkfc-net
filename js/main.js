@@ -23,9 +23,9 @@ const OTHER = ['img/oranges-carton-900.jpg', 'An open carton of oranges, seen fr
 function select(i) {
   sel = i;
   const c = CONTAINERS[i];
-  const [src, alt, cap] = PHOTOS[c.id] || OTHER, img = document.querySelector('.proof img'), fc = document.querySelector('.proof figcaption');
-  if (img && !img.src.endsWith(src)) { img.src = src; img.alt = alt; }
-  if (fc) fc.textContent = cap;
+  const [src, alt, note] = PHOTOS[c.id] || OTHER;
+  document.querySelectorAll('.proof img').forEach((img) => { if (!img.src.endsWith(src)) { img.src = src; img.alt = alt; } });
+  document.querySelectorAll('.proof figcaption').forEach((fc) => { fc.textContent = note; });
   document.querySelectorAll('[data-pick]').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.pick === i)));
   document.querySelectorAll('[data-fruit]').forEach((e) => { e.textContent = c.fruit.toLowerCase(); });
   document.querySelectorAll('[data-origin]').forEach((e) => { e.textContent = c.origin; });
@@ -51,6 +51,23 @@ function target() { // scroll → continuous progress 0..7 (stage + u)
     if (line >= top) return Math.min(i + (line - top) / h, marks.length - 1e-4);
   }
   return Math.min(scrollY / Math.max(1, marks[0][1] - innerHeight * 0.5), 0.9999);
+}
+// One caption over the voyage (the frutanza.in/story pattern): it shows the current stage's card, fading between them.
+// The cards themselves stay in the page, so without 3D they still read as before.
+const capBox = document.getElementById('cap'), capIn = document.getElementById('capin');
+let capStage = -1, capTimer = 0;
+function caption(stage) {
+  const card = stages[stage] ? stages[stage].querySelector(':scope > .card:not(.card-hero)') : null;
+  capBox.classList.toggle('show', !!card && root.classList.contains('port-ready'));
+  if (!card || stage === capStage) return;
+  capStage = stage;
+  capIn.classList.add('out');
+  clearTimeout(capTimer);
+  capTimer = setTimeout(() => {
+    capIn.innerHTML = card.innerHTML;
+    capIn.querySelectorAll('[id]').forEach((e) => e.removeAttribute('id'));
+    capIn.classList.remove('out');
+  }, reduce ? 0 : 200);
 }
 let shownStage = -1;
 function markRail(stage) {
@@ -161,7 +178,7 @@ async function boot() {
     Ps = reduce ? Pt : Ps + (Pt - Ps) * (1 - Math.exp(-dt * 4.5));
     if (Math.abs(Pt - Ps) < 1e-4) Ps = Pt;
     const stage = Math.min(6, Math.floor(Ps)), u = Ps - stage;
-    markRail(stage);
+    markRail(stage); caption(stage);
     if (ready && scrollY > journeyEnd + innerHeight) return; // page below the journey covers the canvas
 
     const p = pose(stage, u, sel), chosen = reefers[sel];
@@ -194,8 +211,13 @@ async function boot() {
     camera.lookAt(look.copy(focus).add(cp.look));
     const w = innerWidth, h = innerHeight;
     // phones: hero text sits on top (subject low), story cards sit low (subject high)
-    if (portrait) camera.setViewOffset(w, h, 0, h * THREE.MathUtils.lerp(-0.3, 0.16, Math.min(1, Ps)), w, h);
-    else camera.setViewOffset(w, h, -cp.shift * w, 0, w, h);
+    // desktop: the caption sits bottom-left, so the action is framed a little right and up of centre
+    const k = Math.min(1, Ps);
+    if (portrait) camera.setViewOffset(w, h, 0, h * THREE.MathUtils.lerp(-0.3, 0.2, k), w, h);
+    else {
+      const story = 0.08 + 0.4 * Math.max(0, cp.shift), sx = stage === 0 ? THREE.MathUtils.lerp(cp.shift, story, k) : story;
+      camera.setViewOffset(w, h, -sx * w, h * 0.06 * (stage === 0 ? k : 1), w, h);
+    }
     sky.position.copy(camera.position);
 
     const s = skyAt(todAt(stage, u)), U = sky.userData.u;
